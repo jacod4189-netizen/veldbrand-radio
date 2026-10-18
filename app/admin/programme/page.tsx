@@ -4,15 +4,12 @@ import ProgramsManager from "@/components/admin/ProgramsManager";
 export default async function AdminProgramsPage() {
   const supabase = await createClient();
 
-  const [{ data: programs }, { data: hosts }] = await Promise.all([
-    supabase
-      .from("programs")
-      .select(
-        "id, title, description, tag, host_id, days, start_time, end_time, active"
-      )
-      .order("start_time", { ascending: true }),
-    supabase.from("hosts").select("id, name").order("name", { ascending: true }),
-  ]);
+  const { data: programs } = await supabase
+    .from("programs")
+    .select(
+      "id, title, description, tag, host_id, days, start_time, end_time, active"
+    )
+    .order("start_time", { ascending: true });
 
   return (
     <div>
@@ -20,11 +17,11 @@ export default async function AdminProgramsPage() {
         Programme
       </h1>
       <p className="mt-1 text-sm text-veld-muted">
-        Voeg programme by, kies die dae waarop hulle speel, en wysig of
-        verwyder hulle.
+        Kies &apos;n dag, tik die tye en programname reguit in die tabel, en
+        druk Stoor.
       </p>
       <div className="mt-8">
-        <ProgramsManager programs={programs ?? []} hosts={hosts ?? []} />
+        <ProgramsManager programs={programs ?? []} />
       </div>
     </div>
   );
