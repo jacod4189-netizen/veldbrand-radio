@@ -95,7 +95,7 @@ export default function Hero() {
             className="hidden h-px w-16 bg-gradient-to-r from-transparent to-veld-amber/70 sm:block"
           />
           <span className="dis-mos font-display text-4xl font-extrabold tracking-tight sm:text-6xl">
-            Dis mos radio.
+            Jou stasie , jou musiek en jou mense .
           </span>
           <span
             aria-hidden="true"
